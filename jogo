@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ClickBeit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+    }
+    #clickButton {
+      padding: 20px 40px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ClickBaite</h1>
+  <p>clique quantas vezes conseguir em 20 segundos.</p>
+
+  <button id="clickButton">me clica beta!</button>
+
+  <h2 id="score">ponto: 0</h2>
+  <h3 id="timer">tempo sobrando: 20</h3>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
+let score = 0;
+let timeLeft = 20;
+let gameStarted = false;
+
+let button = document.getElementById("clickButton");
+let scoreText = document.getElementById("score");
+let timerText = document.getElementById("timer");
+
+button.addEventListener("click", function () {
+  if (!gameStarted) {
+    startGame();
+  }
+
+  if (timeLeft > 0) {
+    score++;
+    scoreText.textContent = "Score: " + score;
+  }
+});
+
+function startGame() {
+  gameStarted = true;
+
+  let countdown = setInterval(function () {
+    timeLeft--;
+    timerText.textContent = "Time left: " + timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      button.disabled = true;
+      timerText.textContent = "cabo, sobrou nada pro betinha!";
+    }
+  }, 1000);
+}
